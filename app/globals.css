@@ -1,0 +1,2896 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Boss. A shelf of bold paperbacks.
+   Cool white, near-black ink, cobalt for the app itself. Each book brings its own colour:
+   anything with the class "wears" takes it, and everything inside follows.
+   ========================================================================== */
+
+/* Light grounds. Each sets its own neutrals; the pen colour is layered on top. */
+:root,
+[data-theme="paper"] {
+  --bg: #f6f7fb;
+  --bg-raised: #ffffff;
+  --bg-sunk: #eaedf5;
+  --ink: #0b0e17;
+  --ink-2: #394055;
+  --ink-3: #586077;
+  --ink-4: #7d859a;
+  --rule: #dfe3ee;
+  --rule-strong: #c5cbdb;
+  --hl: rgb(242 196 56 / 0.46);
+  --hl-strong: rgb(242 196 56 / 0.7);
+  --scrim: rgb(11 14 23 / 0.34);
+  --lens-bg: #0b0e17;
+  --lens-fg: #f3f5fb;
+  --lens-mute: #98a1b8;
+  --lens-hover: #262c3f;
+  --shadow-pop: 0 1px 1px rgb(11 14 40 / 0.05), 0 14px 36px -14px rgb(11 14 40 / 0.3), 0 3px 8px -3px rgb(11 14 40 / 0.1);
+  --shadow-card: 0 1px 1px rgb(11 14 40 / 0.03), 0 10px 26px -16px rgb(11 14 40 / 0.22);
+  --bg-pill: #ffffff;
+  --good: #1c7440;
+  --rubric: var(--pen-l);
+  --rubric-text: var(--pen-l-text);
+  --rubric-fg: #ffffff;
+  color-scheme: light;
+}
+
+[data-theme="sepia"] {
+  --bg: #f1e6cf;
+  --bg-raised: #f7eedc;
+  --bg-sunk: #e7d9bb;
+  --ink: #33281b;
+  --ink-2: #5a4a36;
+  --ink-3: #6b583c;
+  --ink-4: #8f7b58;
+  --rule: #e0cfad;
+  --rule-strong: #d1bd96;
+  --hl: rgb(236 186 50 / 0.42);
+  --hl-strong: rgb(236 186 50 / 0.66);
+  --lens-bg: #2e2418;
+  --lens-fg: #f4ead6;
+  --lens-mute: #a8957a;
+  --lens-hover: #463a2a;
+  --bg-pill: #fbf5e8;
+}
+
+[data-theme="snow"] {
+  --bg: #ffffff;
+  --bg-raised: #ffffff;
+  --bg-sunk: #f1f2f5;
+  --ink: #0f1115;
+  --ink-2: #45474d;
+  --ink-3: #61656e;
+  --ink-4: #8b8f98;
+  --rule: #e6e7eb;
+  --rule-strong: #d0d2d9;
+  --hl: rgb(250 210 60 / 0.42);
+  --hl-strong: rgb(250 210 60 / 0.66);
+  --lens-bg: #141518;
+  --lens-fg: #f5f5f4;
+  --lens-mute: #8e9096;
+  --lens-hover: #2c2e33;
+  --bg-pill: #ffffff;
+  --shadow-pop: 0 1px 1px rgb(15 20 30 / 0.04), 0 14px 36px -14px rgb(15 20 30 / 0.22), 0 3px 8px -3px rgb(15 20 30 / 0.08);
+  --shadow-card: 0 1px 1px rgb(15 20 30 / 0.03), 0 10px 26px -16px rgb(15 20 30 / 0.18);
+}
+
+/* Dark grounds. */
+[data-theme="night"] {
+  --bg: #0b0f1c;
+  --bg-raised: #131929;
+  --bg-sunk: #1c2338;
+  --ink: #e8ecf8;
+  --ink-2: #b6bed4;
+  --ink-3: #919ab4;
+  --ink-4: #66708c;
+  --rule: #222a41;
+  --rule-strong: #364060;
+  --hl: rgb(240 196 70 / 0.2);
+  --hl-strong: rgb(240 196 70 / 0.34);
+  --hl-a: 24%;
+  --hl-a-strong: 38%;
+  --key-a: 19%;
+  --scrim: rgb(0 0 0 / 0.58);
+  --lens-bg: #1c2338;
+  --lens-fg: #e8ecf8;
+  --lens-mute: #919ab4;
+  --lens-hover: #2c3553;
+  --bg-pill: #2c3553;
+  --shadow-pop: 0 1px 1px rgb(0 0 0 / 0.3), 0 18px 44px -14px rgb(0 0 0 / 0.65), 0 3px 8px -3px rgb(0 0 0 / 0.4);
+  --shadow-card: 0 1px 1px rgb(0 0 0 / 0.25), 0 12px 30px -16px rgb(0 0 0 / 0.6);
+  --good: #79b98a;
+  --rubric: var(--pen-d);
+  --rubric-text: var(--pen-d-text);
+  --rubric-fg: #0b0f1c;
+  color-scheme: dark;
+}
+
+[data-theme="ink"] {
+  --bg: #050607;
+  --bg-raised: #111316;
+  --bg-sunk: #1b1e22;
+  --ink: #e6e8eb;
+  --ink-2: #b2b6bc;
+  --ink-3: #8d9299;
+  --ink-4: #62676e;
+  --rule: #24272c;
+  --rule-strong: #383c43;
+  --hl: rgb(240 200 80 / 0.2);
+  --hl-strong: rgb(240 200 80 / 0.34);
+  --hl-a: 24%;
+  --hl-a-strong: 38%;
+  --key-a: 19%;
+  --scrim: rgb(0 0 0 / 0.58);
+  --lens-bg: #1b1e22;
+  --lens-fg: #e6e8eb;
+  --lens-mute: #8d9299;
+  --lens-hover: #2d3137;
+  --bg-pill: #2d3137;
+  --shadow-pop: 0 1px 1px rgb(0 0 0 / 0.35), 0 18px 44px -14px rgb(0 0 0 / 0.7), 0 3px 8px -3px rgb(0 0 0 / 0.45);
+  --shadow-card: 0 1px 1px rgb(0 0 0 / 0.3), 0 12px 30px -16px rgb(0 0 0 / 0.65);
+  --good: #7fbf95;
+  --rubric: var(--pen-d);
+  --rubric-text: var(--pen-d-text);
+  --rubric-fg: #050607;
+  color-scheme: dark;
+}
+
+/* Pens: the colour the model writes in. One light and one dark tone each. */
+[data-pen="vermilion"] {
+  --pen-l: #c1401b;
+  --pen-l-text: #a9361a;
+  --pen-d: #ef7a50;
+  --pen-d-text: #f28b65;
+}
+:root,
+[data-pen="cobalt"] {
+  --pen-l: #1f3fe0;
+  --pen-l-text: #1c38c9;
+  --pen-d: #8fa5ff;
+  --pen-d-text: #a3b5ff;
+}
+[data-pen="moss"] {
+  --pen-l: #3b7a3d;
+  --pen-l-text: #316934;
+  --pen-d: #8fc68c;
+  --pen-d-text: #a2d29f;
+}
+[data-pen="graphite"] {
+  --pen-l: #4b4a47;
+  --pen-l-text: #3a3936;
+  --pen-d: #cfc9bd;
+  --pen-d-text: #ddd7cb;
+}
+
+:root {
+  --rubric-line: color-mix(in oklab, var(--rubric) 52%, transparent);
+  --rubric-wash: color-mix(in oklab, var(--rubric) 9%, transparent);
+  --rubric-wash-strong: color-mix(in oklab, var(--rubric) 17%, transparent);
+  --rubric-key: color-mix(in oklab, var(--rubric) var(--key-a, 13%), transparent);
+  --selection: color-mix(in oklab, var(--rubric) 18%, transparent);
+  --font-serif: "Newsreader", "Newsreader Fallback", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Archivo", "Archivo Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-book: var(--nf-book), "Iowan Old Style", Georgia, serif;
+  --font-legible: var(--nf-legible), ui-sans-serif, system-ui, sans-serif;
+  /* highlighter inks; alpha per ground */
+  --mk-yellow: #f2c438;
+  --mk-green: #7cc66f;
+  --mk-blue: #6aa8f0;
+  --mk-pink: #f084ac;
+  --hl-a: 46%;
+  --hl-a-strong: 70%;
+  --read-size: 20px;
+  --leading: 1.64;
+  --measure-k: 32;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  /* The phone's status bar. The Android app draws edge to edge (viewport-fit=cover), so the page starts
+     under the clock and battery; every top bar sits below it. --safe-area-inset-top is Capacitor's fallback. */
+  --sat: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+  --topbar-h: calc(60px + var(--sat));
+  --col-x: 0px;
+  --dock-b: max(10px, calc(env(safe-area-inset-bottom, 0px) + 8px));
+}
+
+@media (min-width: 640px) {
+  :root {
+    --dock-b: calc(env(safe-area-inset-bottom) + 94px);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-raised: var(--bg-raised);
+  --color-sunk: var(--bg-sunk);
+  --color-pill: var(--bg-pill);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-rubric: var(--rubric);
+  --color-rubric-text: var(--rubric-text);
+  --color-rubric-fg: var(--rubric-fg);
+  --color-rubric-wash: var(--rubric-wash);
+  --color-hl: var(--hl);
+  --color-scrim: var(--scrim);
+  --color-lens: var(--lens-bg);
+  --color-lens-fg: var(--lens-fg);
+  --color-lens-mute: var(--lens-mute);
+  --color-lens-hover: var(--lens-hover);
+  --color-good: var(--good);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  --shadow-pop: var(--shadow-pop);
+  --shadow-card: var(--shadow-card);
+}
+
+@layer base {
+/* ---------- base ---------- */
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  background: var(--bg);
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-padding-top: calc(var(--topbar-h) + 24px);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  min-height: 100dvh;
+  transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out);
+}
+
+
+::selection {
+  background: var(--selection);
+}
+
+:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button {
+  cursor: pointer;
+}
+
+kbd,
+.kbd {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-3);
+  background: var(--bg-raised);
+  font-weight: 500;
+}
+
+}
+
+/* iOS Safari zooms the page into any field under 16px when it takes focus. On
+   touch screens every field is 16px, so asking a question keeps the page still.
+   Important, so it beats the text-[14px] utilities and the field classes in library.css. */
+@media (pointer: coarse) {
+  input:not([type="range"], [type="checkbox"], [type="radio"], [type="file"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+@layer components {
+/* ---------- wearing a book's colour ---------- */
+
+/* Set by wear() in useInk.ts. The tokens are swapped here, so buttons, bars and text inside need no special case. */
+.wears {
+  --bg: var(--wear);
+  --bg-raised: var(--wear);
+  --bg-sunk: color-mix(in srgb, var(--wear-fg) 13%, var(--wear));
+  --ink: var(--wear-fg);
+  --ink-2: color-mix(in srgb, var(--wear-fg) 92%, var(--wear));
+  --ink-3: color-mix(in srgb, var(--wear-fg) 88%, var(--wear));
+  --ink-4: color-mix(in srgb, var(--wear-fg) 80%, var(--wear));
+  --rule: color-mix(in srgb, var(--wear-fg) 24%, var(--wear));
+  --rule-strong: color-mix(in srgb, var(--wear-fg) 42%, var(--wear));
+  --rubric: var(--wear-fg);
+  --rubric-text: var(--wear-fg);
+  --rubric-fg: var(--wear);
+  --rubric-wash: color-mix(in srgb, var(--wear-fg) 13%, var(--wear));
+  --good: var(--wear-fg);
+  --lens-bg: var(--wear);
+  --lens-fg: var(--wear-fg);
+  --lens-mute: color-mix(in srgb, var(--wear-fg) 88%, var(--wear));
+  --lens-hover: color-mix(in srgb, var(--wear-fg) 16%, var(--wear));
+  background: var(--wear);
+  color: var(--wear-fg);
+}
+
+/* The app's own voice: Archivo, wide and heavy. Reading text stays in Newsreader. */
+.shout {
+  font-family: var(--font-sans);
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+/* ---------- reader layout: rail, numbers, text, gutter, margin ---------- */
+
+.reader-root {
+  --m: min(calc(var(--read-size) * var(--measure-k)), 50rem);
+  --col-x: 0px;
+}
+
+.reader-grid {
+  display: grid;
+  justify-content: center;
+  grid-template-columns: minmax(0, var(--m));
+}
+
+.reader-grid > .rg-rail,
+.reader-grid > .rg-numgap,
+.reader-grid > .rg-gutter,
+.reader-grid > .rg-margin {
+  display: none;
+}
+
+@media (max-width: 719px) {
+  .prose-read .pnum {
+    display: none;
+  }
+}
+
+.hide-nums .prose-read .pnum {
+  visibility: hidden;
+}
+
+@media (min-width: 720px) {
+  .reader-grid {
+    grid-template-columns: minmax(56px, 1fr) minmax(0, var(--m)) minmax(56px, 1fr);
+  }
+  .reader-grid > .rg-numgap,
+  .reader-grid > .rg-gutter {
+    display: block;
+  }
+}
+
+@media (min-width: 1080px) {
+  .reader-grid {
+    grid-template-columns: minmax(28px, 1fr) 64px minmax(0, var(--m)) 64px minmax(28px, 1fr);
+  }
+  .reader-grid > .rg-rail,
+  .reader-grid > .rg-margin {
+    display: block;
+  }
+}
+
+/* ---------- the reading face ---------- */
+
+.prose-read {
+  position: relative;
+  animation: fade 0.7s 0.22s var(--ease-out) both;
+  font-family: var(--font-serif);
+  font-size: var(--read-size);
+  line-height: var(--leading);
+  font-optical-sizing: auto;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  hanging-punctuation: first;
+  color: var(--ink);
+  font-kerning: normal;
+}
+
+[data-face="sans"] .prose-read {
+  font-family: var(--font-sans);
+  font-size: calc(var(--read-size) * 0.9);
+  letter-spacing: -0.003em;
+}
+
+[data-face="book"] .prose-read {
+  font-family: var(--font-book);
+  font-size: calc(var(--read-size) * 0.94);
+}
+
+[data-face="legible"] .prose-read {
+  font-family: var(--font-legible);
+  font-size: calc(var(--read-size) * 0.88);
+  letter-spacing: 0.004em;
+}
+
+[data-face="sans"] .prose-read .blk[data-type="h2"],
+[data-face="sans"] .prose-read .blk[data-type="h3"],
+[data-face="legible"] .prose-read .blk[data-type="h2"],
+[data-face="legible"] .prose-read .blk[data-type="h3"] {
+  font-family: var(--font-serif);
+}
+
+/* Justified like a printed page, with hyphens so the spacing stays even. */
+[data-align="justify"] .prose-read .blk:not([data-type="h2"]):not([data-type="h3"]) .blk-text {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Book paragraphs: no gap, the first line indented instead. */
+[data-paras="indented"] .prose-read .blk[data-type="p"]:has(+ .blk[data-type="p"]) {
+  margin-bottom: 0;
+}
+[data-paras="indented"] .prose-read .blk[data-type="p"] + .blk[data-type="p"]:not(.is-first) .blk-text {
+  text-indent: 1.6em;
+}
+
+@media (max-width: 640px) {
+  .prose-read {
+    font-size: calc(var(--read-size) * 0.9);
+    line-height: calc(var(--leading) - 0.05);
+  }
+  [data-face="sans"] .prose-read {
+    font-size: calc(var(--read-size) * 0.84);
+  }
+}
+
+.prose-read .blk {
+  position: relative;
+  margin: 0 0 0.95em;
+  transition: opacity 0.4s var(--ease-out);
+}
+
+@supports (overflow-clip-margin: 1px) {
+  .prose-read .blk {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 6lh;
+    overflow-clip-margin: 4rem;
+  }
+  .is-virtual .prose-read .blk {
+    content-visibility: visible;
+    contain-intrinsic-block-size: none;
+  }
+}
+
+.prose-read .blk-text {
+  display: block;
+  text-wrap: pretty;
+}
+
+.is-long .prose-read .blk-text {
+  text-wrap: wrap;
+}
+
+.prose-read .blk[data-type="h2"] {
+  font-size: 1.32em;
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 2em 0 0.7em;
+}
+
+.prose-read .blk[data-type="h3"] {
+  font-size: 1.08em;
+  line-height: 1.3;
+  font-weight: 600;
+  margin: 1.6em 0 0.5em;
+}
+
+.prose-read .blk[data-type="quote"] {
+  padding-left: 1.1em;
+  border-left: 2px solid var(--rule-strong);
+  color: var(--ink-2);
+  font-style: italic;
+}
+
+.prose-read .blk[data-type="li"] {
+  padding-left: 1.3em;
+  margin-bottom: 0.4em;
+}
+
+.prose-read .blk[data-type="li"]::before {
+  content: "";
+  position: absolute;
+  left: 0.35em;
+  top: 0.78em;
+  width: 5px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--ink-3);
+}
+
+.prose-read .blk[data-type="pre"] {
+  font-family: var(--font-sans);
+  font-size: 0.74em;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  background: var(--bg-sunk);
+  padding: 1em 1.2em;
+  border-radius: 8px;
+}
+
+.prose-read .blk[data-type="note"] {
+  font-size: 0.82em;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.prose-read em {
+  font-style: italic;
+}
+
+.prose-read strong {
+  font-weight: 650;
+}
+
+.prose-read code {
+  font-family: var(--font-sans);
+  font-size: 0.82em;
+  background: var(--bg-sunk);
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+}
+
+.prose-read a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+/* A rubricated initial: the coloured capital of a manuscript, two lines deep. */
+.prose-read .blk.is-first .blk-text::first-letter {
+  float: left;
+  font-size: 3.45em;
+  line-height: 0.84;
+  padding: 0.07em 0.05em 0 0;
+  color: var(--rubric);
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+@supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
+  .prose-read .blk.is-first .blk-text::first-letter {
+    float: none;
+    font-size: inherit;
+    line-height: inherit;
+    padding: 0;
+    -webkit-initial-letter: 2;
+    initial-letter: 2;
+    margin-right: 0.12em;
+  }
+}
+
+/* ---------- paragraph numbers: the shared address system ---------- */
+
+.pnum {
+  position: absolute;
+  left: -3.4rem;
+  top: 0.32em;
+  width: 2.4rem;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1.3;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink-4);
+  user-select: none;
+  -webkit-user-select: none;
+  border: 0;
+  background: none;
+  padding: 2px 4px;
+  border-radius: 5px;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.pnum .pnum-ask {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  opacity: 0;
+  transform: translateX(3px);
+  transition: opacity 0.15s, transform 0.2s var(--ease-out);
+  background-color: var(--rubric);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719'/><path d='M8 12h8'/><path d='M12 8v8'/></svg>") center / contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719'/><path d='M8 12h8'/><path d='M12 8v8'/></svg>") center / contain no-repeat;
+}
+
+.blk:hover > .pnum,
+.blk[data-cursor] > .pnum {
+  color: var(--rubric-text);
+}
+
+.blk:hover > .pnum .pnum-ask,
+.blk[data-cursor] > .pnum .pnum-ask,
+.pnum:focus-visible .pnum-ask {
+  opacity: 1;
+  transform: none;
+}
+
+.pnum:hover {
+  background: var(--rubric-wash);
+}
+
+.pnum-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--rubric);
+  flex: none;
+}
+
+.blk[data-cursor]::before {
+  content: "";
+  position: absolute;
+  left: -0.85rem;
+  top: 0.25em;
+  bottom: 0.25em;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--rubric);
+  animation: grow-y 0.25s var(--ease-out);
+}
+
+/*
+ * Focus mode: the title and the text, nothing else. The rail, numbers,
+ * margin, byline, gloss, composer and footer all go; marks lose their ink;
+ * the top bar tucks away until the pointer reaches the top edge. What is
+ * on screen stays in full ink; a paragraph recedes once you have read past
+ * it (Reader marks it data-read as its last line nears the top).
+ */
+.focus-mode {
+  --col-x: 0px;
+}
+.focus-mode .reader-grid {
+  grid-template-columns: minmax(0, var(--m));
+}
+.focus-mode .reader-grid > :is(.rg-rail, .rg-numgap, .rg-gutter, .rg-margin) {
+  display: none;
+}
+/* Important: these elements also carry display utilities, which outrank this layer. */
+.focus-mode .focus-hide {
+  display: none !important;
+}
+.focus-mode .prose-read .pnum {
+  visibility: hidden;
+}
+.focus-mode .prose-read :is(.m-hl, .m-gloss) {
+  background: none;
+  cursor: auto;
+}
+.focus-mode .prose-read .blk[data-read] {
+  opacity: 0.28;
+}
+.focus-mode .reader-grid {
+  animation: fade 0.5s var(--ease-out);
+}
+
+/* Says once how to leave, then gets out of the way. */
+.focus-hint {
+  animation: focus-hint 2.8s var(--ease-out) both;
+}
+
+@keyframes focus-hint {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  12%,
+  75% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+.composer::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(env(safe-area-inset-bottom) + 60px);
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(to top, var(--bg) 32%, color-mix(in oklab, var(--bg) 72%, transparent) 70%, transparent);
+}
+
+/* ---------- marks: your highlighter and the model's pen ---------- */
+
+.m-hl {
+  --mk: var(--mk-yellow);
+  background-color: color-mix(in oklab, var(--mk) var(--hl-a), transparent);
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color 0.2s;
+}
+
+.m-hl[data-c="green"] {
+  --mk: var(--mk-green);
+}
+.m-hl[data-c="blue"] {
+  --mk: var(--mk-blue);
+}
+.m-hl[data-c="pink"] {
+  --mk: var(--mk-pink);
+}
+
+.m-hl.is-active {
+  background-color: color-mix(in oklab, var(--mk) var(--hl-a-strong), transparent);
+}
+
+/* A new highlight is swept on, left to right, like a real marker. */
+.m-hl.is-new {
+  background-image: linear-gradient(color-mix(in oklab, var(--mk) var(--hl-a), transparent), color-mix(in oklab, var(--mk) var(--hl-a), transparent));
+  background-color: transparent;
+  background-repeat: no-repeat;
+  animation: hl-sweep 0.5s var(--ease-out) both;
+}
+
+@keyframes hl-sweep {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+/* The model's underline is a background line so it can be drawn on. */
+.m-gloss {
+  --ul: var(--rubric-line);
+  background-image: linear-gradient(var(--ul), var(--ul));
+  background-repeat: no-repeat;
+  background-size: 100% 1.5px;
+  background-position: 0 calc(100% - 0.08em);
+  cursor: pointer;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color 0.25s var(--ease-out);
+}
+
+.m-gloss.is-hover {
+  background-color: var(--rubric-wash);
+}
+
+.m-gloss.is-active {
+  --ul: var(--rubric);
+  background-color: var(--rubric-wash);
+}
+
+.m-gloss.is-new {
+  animation: ul-draw 0.7s var(--ease-out) both;
+}
+
+@keyframes ul-draw {
+  from {
+    background-size: 0% 1.5px;
+  }
+}
+
+.m-pending {
+  background: var(--rubric-wash-strong);
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.blk.is-flash .blk-text {
+  animation: flash 1.8s var(--ease-out);
+  border-radius: 4px;
+}
+
+@keyframes flash {
+  0%,
+  20% {
+    background: var(--rubric-wash-strong);
+    box-shadow: 0 0 0 6px var(--rubric-wash-strong);
+  }
+  100% {
+    background: transparent;
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+/* ---------- glosses in the margin ---------- */
+
+.gloss {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  padding: 10px 14px 12px 15px;
+  border-left: 1.5px solid var(--rule-strong);
+  border-radius: 0 10px 10px 0;
+  transition:
+    transform 0.42s var(--ease-out),
+    background-color 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s,
+    opacity 0.3s;
+  will-change: transform;
+}
+
+.gloss.is-hover {
+  border-left-color: var(--rubric-line);
+}
+
+/* Closed notes: a question and its one-line answer, quiet until reached for. */
+.gloss.is-collapsed {
+  padding: 7px 12px 8px 14px;
+  cursor: pointer;
+  border-radius: 0 9px 9px 0;
+}
+
+.gloss.is-collapsed:hover,
+.gloss.is-collapsed:focus-visible {
+  background: color-mix(in oklab, var(--bg-raised) 70%, transparent);
+  border-left-color: var(--rubric-line);
+}
+
+.gloss.is-collapsed:focus-visible {
+  outline-offset: -2px;
+}
+
+.gloss.is-mini {
+  padding-block: 5px;
+}
+
+.gloss.is-active {
+  background: var(--bg-raised);
+  border-left-color: var(--rubric);
+  box-shadow: var(--shadow-card);
+  z-index: 2;
+}
+
+.gloss.is-entering {
+  animation: gloss-in 0.5s var(--ease-out);
+}
+
+@keyframes gloss-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.gloss-body {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.gloss-body p + p,
+.gloss-body p + ul,
+.gloss-body ul + p,
+.gloss-body p + ol {
+  margin-top: 0.6em;
+}
+
+.gloss-body ul,
+.gloss-body ol {
+  display: grid;
+  gap: 0.45em;
+}
+
+.gloss-body li {
+  position: relative;
+  padding-left: 0.95em;
+}
+
+.gloss-body li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 4px;
+  height: 4px;
+  border-radius: 9px;
+  background: var(--rubric);
+}
+
+.gloss-body strong {
+  font-weight: 600;
+}
+
+.gloss-body em {
+  font-style: italic;
+}
+
+.gloss-body code {
+  font-family: var(--font-sans);
+  font-size: 0.92em;
+  background: var(--bg-sunk);
+  padding: 0.05em 0.3em;
+  border-radius: 4px;
+}
+
+/* A paragraph citation inside an answer: quiet as a footnote, the pen on hover. */
+.cite {
+  display: inline-flex;
+  align-items: center;
+  height: 1.4em;
+  padding: 0 0.38em;
+  margin: 0 0.04em;
+  font-family: var(--font-sans);
+  font-size: 0.72em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  vertical-align: 0.1em;
+  line-height: 1;
+  color: var(--ink-3);
+  background: color-mix(in oklab, var(--ink) 5%, transparent);
+  border-radius: 5px;
+  border: 0;
+  transition: background-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.cite:hover,
+.cite:focus-visible {
+  background: var(--rubric-wash-strong);
+  color: var(--rubric-text);
+}
+
+.cite:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* The sources under an answer are links, not the answer's own bulleted list. */
+.gloss-body ol.sources {
+  display: block;
+}
+.gloss-body ol.sources li {
+  min-width: 0;
+  padding-left: 0;
+}
+.gloss-body ol.sources li::before {
+  content: none;
+}
+
+/* A web citation reads as a footnote number, apart from the text's own ¶ chips. */
+.cite-web {
+  min-width: 1.4em;
+  justify-content: center;
+  padding: 0 0.3em;
+  text-decoration: none;
+  vertical-align: 0.3em;
+  font-size: 0.66em;
+}
+
+/* The key answer: the model marks the words a skimmer needs, and the rest steps back. */
+mark.key {
+  color: var(--ink);
+  font-weight: 500;
+  background: var(--rubric-key);
+  border-radius: 0.22em;
+  padding: 0.05em 0.16em;
+  margin: 0 -0.06em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.gloss-body:has(mark.key) {
+  color: var(--ink-2);
+}
+
+mark.key .cite {
+  background: transparent;
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.17em;
+  border-radius: 2px;
+  background: var(--rubric);
+  animation: caret-pulse 1.05s ease-in-out infinite;
+}
+
+@keyframes caret-pulse {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* Waiting for the first words: three lines of the pen's wash, shimmering. */
+.writing {
+  display: grid;
+  gap: 0.55em;
+  padding: 0.3em 0 0.2em;
+}
+
+.writing > span {
+  display: block;
+  height: 0.6em;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--rubric-wash) 0%, var(--rubric-wash-strong) 45%, var(--rubric-wash) 90%);
+  background-size: 220% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+.writing-line {
+  height: 0.55em;
+  width: 70%;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--rubric-wash) 0%, var(--rubric-wash-strong) 45%, var(--rubric-wash) 90%);
+  background-size: 220% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+.writing > span:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.writing > span:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+@keyframes caret {
+  to {
+    visibility: hidden;
+  }
+}
+
+.leader {
+  fill: none;
+  stroke: var(--rubric-line);
+  stroke-width: 1.1;
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: draw 0.55s var(--ease-out) forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- pickers and yes/no questions (components/ui/Asker.tsx) ---------- */
+
+.ask {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  outline: none;
+  overscroll-behavior: contain;
+}
+.ask[open] {
+  display: grid;
+  place-items: center;
+}
+.ask::backdrop {
+  background: rgb(5 7 15 / 0.45);
+  animation: fade 0.18s var(--ease-out);
+}
+.ask-in {
+  display: flex;
+  width: min(380px, calc(100vw - 24px));
+  max-height: min(560px, calc(100dvh - 48px));
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  background: var(--bg-raised);
+  box-shadow: var(--shadow-pop);
+  animation: pop-in 0.2s var(--ease-out);
+}
+.ask-title {
+  font-size: 19px;
+  font-stretch: 112%;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.ask-body {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.ask-list {
+  min-height: 0;
+  margin: 12px -10px -10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ask-option {
+  display: flex;
+  width: 100%;
+  min-height: 50px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  border-radius: 14px;
+  text-align: left;
+  font-size: 16px;
+  color: var(--ink);
+  transition: background-color 0.15s ease;
+}
+.ask-option:active {
+  background: var(--bg-sunk);
+}
+@media (hover: hover) {
+  .ask-option:hover {
+    background: var(--bg-sunk);
+  }
+}
+.ask-option[aria-checked="true"] {
+  background: color-mix(in oklab, var(--rubric) 13%, transparent);
+  color: var(--rubric-text);
+  font-weight: 600;
+}
+.ask-option:focus-visible,
+.ask-btn:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: -2px;
+}
+.ask-acts {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.ask-btn {
+  min-height: 48px;
+  flex: 1;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--bg-sunk);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  transition: transform 0.16s var(--ease-out);
+}
+.ask-btn:active {
+  transform: scale(0.97);
+}
+.ask-btn.is-main {
+  background: var(--rubric);
+  color: var(--rubric-fg);
+}
+.ask-btn.is-main[data-danger] {
+  background: #c8322d;
+  color: #fff;
+}
+@media (max-width: 639px) {
+  .ask[open] {
+    place-items: end stretch;
+  }
+  .ask-in {
+    width: 100%;
+    max-height: calc(100dvh - 72px);
+    padding: 22px 20px calc(18px + env(safe-area-inset-bottom, 0px));
+    border-width: 1px 0 0;
+    border-radius: 26px 26px 0 0;
+    animation: sheet-up 0.28s var(--ease-out);
+  }
+}
+
+/* ---------- popovers and the lens ---------- */
+
+.pop {
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  box-shadow: var(--shadow-pop);
+  animation: pop-in 0.18s var(--ease-out);
+  transform-origin: var(--origin, top right);
+}
+
+.lens {
+  animation: lens-in 0.24s var(--ease-spring);
+  transform-origin: var(--origin, bottom center);
+}
+
+/* On touch the lens docks where the composer sits, so the composer steps aside. */
+.composer {
+  transition:
+    opacity 0.18s var(--ease-out),
+    visibility 0.18s;
+}
+[data-lens-docked] .composer {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* The lens: one row of plain words, captions on hover, the rest one click away. */
+.lens-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 32px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    transform 0.15s var(--ease-out);
+}
+
+.lens-btn:hover {
+  background: var(--lens-hover);
+}
+
+.lens-btn:active {
+  transform: scale(0.95);
+}
+
+/* The bar scrolls sideways on phones, so focus rings sit inside the buttons. */
+.lens-btn:focus-visible {
+  outline-offset: -2px;
+}
+
+.lens-caret {
+  width: 1.5px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--rubric);
+  animation: caret-pulse 1.05s ease-in-out infinite;
+}
+
+.lens-dot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  transition:
+    transform 0.18s var(--ease-spring),
+    box-shadow 0.15s;
+}
+
+.lens-dot:hover {
+  transform: scale(1.18);
+}
+
+.lens-dot.is-on {
+  box-shadow:
+    0 0 0 2px var(--lens-bg),
+    0 0 0 3.5px var(--lens-fg);
+}
+
+.lens-morph {
+  animation: lens-morph 0.24s var(--ease-out);
+}
+
+@keyframes lens-morph {
+  from {
+    opacity: 0;
+    transform: scaleX(0.96);
+  }
+}
+
+.lens-starter {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  color: var(--lens-mute);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+  animation: rise 0.35s var(--ease-out) both;
+}
+
+.lens-starter:hover {
+  background: var(--lens-hover);
+  color: var(--lens-fg);
+}
+
+.lens-menu {
+  animation: menu-in 0.2s var(--ease-out);
+  transform-origin: top right;
+}
+
+.lens-item {
+  animation: fade 0.25s var(--ease-out) both;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-4px);
+  }
+}
+
+@keyframes lens-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(4px);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.rise {
+  animation: rise 0.7s var(--ease-out) both;
+}
+
+@keyframes indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(270%);
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, var(--bg-sunk) 0%, var(--rule) 50%, var(--bg-sunk) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 6px;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* ---------- notebook ---------- */
+
+/* The margin steps back while the notebook covers it; on very wide screens both fit. */
+.rg-margin {
+  transition: opacity 0.3s var(--ease-out);
+}
+
+@media (max-width: 2299px) {
+  .nb-open .rg-margin {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.nb-clamp {
+  max-height: calc(1.55em * 5);
+  overflow: hidden;
+}
+
+.nb-clamp.is-over {
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+.import-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--rubric), transparent);
+  background-size: 40% 100%;
+  background-repeat: no-repeat;
+  animation: sweep 1.1s var(--ease-out) infinite;
+}
+
+@keyframes sweep {
+  from {
+    background-position: -40% 0;
+  }
+  to {
+    background-position: 140% 0;
+  }
+}
+
+/* ---------- under the link bar: the way to the library ---------- */
+
+.lib-line {
+  display: flex;
+  max-width: 600px;
+  height: 34px;
+  margin: 14px auto 0;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 13.5px;
+  color: var(--ink-3);
+  animation: rise 0.45s var(--ease-out) both;
+}
+.lib-line-note {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+.lib-line-go {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-sunk);
+  font-weight: 500;
+  color: var(--ink-2);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.lib-line-go:hover {
+  color: var(--ink);
+  background: color-mix(in oklab, var(--bg-sunk) 80%, var(--ink) 8%);
+}
+
+/* Local add-on: on a phone, "Continue …" and "Your library" stack instead of running off the edge. */
+@media (max-width: 520px) {
+  .lib-line {
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 34px;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-inline: 12px;
+  }
+  .lib-line-note {
+    max-width: 100%;
+  }
+}
+
+/* Phone: "Continue …", "Your library" are thumb-sized. */
+@media (pointer: coarse) {
+  a.lib-line-note {
+    min-height: 40px;
+  }
+  .lib-line-go {
+    min-height: 40px;
+    padding-inline: 14px;
+  }
+}
+
+/* ---------- the desk: what is yours, at the foot of the landing ---------- */
+
+/* One frame for every state (classics, how it works, latest highlights,
+   today's review): a header line, a row of tiles of one height, a foot line. */
+.desk {
+  width: 100%;
+  max-width: 904px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.desk.is-holding {
+  height: 198px;
+}
+.desk-head {
+  display: flex;
+  height: 30px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+  animation: fade 0.6s 0.2s var(--ease-out) both;
+}
+.desk-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.desk-aside {
+  flex-shrink: 0;
+}
+.desk-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--ink-3);
+  transition: color 0.2s ease;
+}
+.desk-link svg {
+  transition: transform 0.3s var(--ease-out);
+}
+.desk-link:hover {
+  color: var(--ink);
+}
+.desk-link:hover svg {
+  transform: translateX(2px);
+}
+
+.desk-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.desk-tiles > li,
+.desk > .desk-tile {
+  animation: rise 0.55s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 240ms);
+}
+.desk-tile {
+  position: relative;
+  display: flex;
+  height: 124px;
+  flex-direction: column;
+  padding: 15px 18px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--rule);
+  background: var(--bg-raised);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s var(--ease-out), border-color 0.2s ease, box-shadow 0.3s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  a.desk-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--rule-strong);
+    box-shadow: var(--shadow-pop);
+  }
+}
+a.desk-tile:active {
+  transform: scale(0.99);
+}
+a.desk-tile:focus-visible {
+  outline-offset: 3px;
+  border-radius: 16px;
+}
+
+/* The source under a quote: it darkens and grows an arrow when reached for. */
+.desk-source {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  transition: color 0.2s ease;
+}
+.desk-source-go {
+  flex-shrink: 0;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.2s ease, transform 0.3s var(--ease-out);
+}
+:is(a.desk-tile, .desk-tile a):hover .desk-source {
+  color: var(--ink);
+}
+:is(a.desk-tile, .desk-tile a):hover .desk-source-go {
+  opacity: 1;
+  transform: none;
+}
+
+/* How it works: plain tiles, not links. */
+.desk-tile.is-step {
+  box-shadow: none;
+  background: color-mix(in oklab, var(--bg-raised) 55%, transparent);
+}
+.desk-step-n {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1;
+  color: var(--rubric-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fewer than three highlights: the empty places keep the row's shape. */
+.desk-tile.is-room {
+  align-items: center;
+  justify-content: center;
+  padding: 18px 26px;
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--rule) 72%, transparent);
+  background: color-mix(in oklab, var(--bg-raised) 35%, transparent);
+  box-shadow: none;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink-4);
+}
+
+/* Today's review: one wide tile, the line on the left, what to do with it on the right. */
+.desk-tile.is-review {
+  flex-direction: row;
+  gap: 20px;
+  padding: 16px 16px 14px 20px;
+}
+
+.desk-foot {
+  min-height: 20px;
+  margin-top: 14px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-3);
+  animation: fade 0.6s 0.5s var(--ease-out) both;
+}
+
+@media (max-width: 639px) {
+  .desk {
+    padding: 0 20px;
+  }
+  .desk.is-holding {
+    height: 0;
+  }
+  .desk-tiles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .desk-tile {
+    height: auto;
+    min-height: 0;
+  }
+  .desk-tile.is-room {
+    display: none;
+  }
+  /* Steps read as a short list: the number beside its title. */
+  .desk-tile.is-step {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    padding: 13px 16px 14px;
+  }
+  .desk-tile.is-step .desk-step-n {
+    grid-row: span 2;
+    padding-top: 3px;
+  }
+  .desk-tile.is-step > p:first-of-type {
+    margin-top: 0;
+  }
+  .desk-tile.is-review {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+/* ---------- the shelf sheet: every text and highlight, pulled up over the page ---------- */
+
+/* The whole shelf, pulled up over the desk. */
+.shelf-sheet {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: min(86dvh, 820px);
+  border-radius: 22px 22px 0 0;
+  border-top: 1px solid var(--rule);
+  background: var(--bg-raised);
+  box-shadow: 0 -24px 60px -24px rgb(0 0 0 / 0.28);
+  animation: shelf-up 0.5s var(--ease-out) both;
+}
+
+@keyframes shelf-up {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+}
+
+.shelf-row {
+  border-bottom: 1px solid var(--rule);
+  animation: rise 0.4s var(--ease-out) both;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+}
+
+/* ---------- the text in miniature, read by the pen while the brief is written ---------- */
+
+.text-shape {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  width: 54px;
+  height: 30px;
+}
+
+.text-shape > span {
+  height: 2px;
+  border-radius: 2px;
+  background: var(--rule-strong);
+}
+
+.text-shape.is-scan > span {
+  animation: shape-scan 1.5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 110ms);
+}
+
+@keyframes shape-scan {
+  0%,
+  60%,
+  100% {
+    background: var(--rule-strong);
+  }
+  25% {
+    background: var(--rubric);
+  }
+}
+
+/* ---------- tooltips: one for the whole app, instant, in the lens's inks ---------- */
+
+/* Placed and moved by script (components/ui/Tooltips.tsx). No CSS transition
+   on its transform: a new box would glide in from the top-left corner. */
+.tip-box {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.tip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: max-content;
+  max-width: 248px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+  background: var(--lens-bg);
+  color: var(--lens-fg);
+  box-shadow: 0 8px 22px -8px rgb(0 0 0 / 0.38), 0 1px 2px rgb(0 0 0 / 0.14), inset 0 0 0 0.5px rgb(255 255 255 / 0.06);
+  transform-origin: 50% 100%;
+}
+
+.tip-box[data-side="bottom"] .tip {
+  transform-origin: 50% 0;
+}
+.tip-box[data-side="left"] .tip {
+  transform-origin: 100% 50%;
+}
+.tip-box[data-side="right"] .tip {
+  transform-origin: 0 50%;
+}
+
+/* Leaving: a quick fade where it stands. Coming back, it is there at once. */
+.tip-box.is-leaving .tip {
+  opacity: 0;
+  transition: opacity 0.11s ease-out;
+}
+
+.tip-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tip-hint {
+  color: var(--lens-mute);
+}
+
+.tip:has(.tip-hint) {
+  padding: 7px 10px 8px;
+}
+
+.tip-kbd {
+  margin-right: -3px;
+  padding: 2px 5px;
+  border: 0;
+  border-radius: 4px;
+  font-size: 10.5px;
+  color: var(--lens-fg);
+  background: color-mix(in oklab, var(--lens-fg) 14%, transparent);
+}
+
+/* On a dark surface (the lens), the tip is paper. */
+.tip-paper {
+  background: var(--bg-raised);
+  color: var(--ink);
+  box-shadow: var(--shadow-card), 0 0 0 1px var(--rule);
+}
+.tip-paper .tip-hint {
+  color: var(--ink-3);
+}
+.tip-paper .tip-kbd {
+  color: var(--ink-2);
+  background: var(--bg-sunk);
+}
+
+/* Dark themes: a paper tip would be a light block; it becomes a lifted dark one. */
+[data-theme="night"] .tip-paper,
+[data-theme="ink"] .tip-paper {
+  background: var(--lens-hover);
+  color: var(--lens-fg);
+  box-shadow: 0 8px 22px -8px rgb(0 0 0 / 0.5), inset 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+[data-theme="night"] .tip-paper .tip-hint,
+[data-theme="ink"] .tip-paper .tip-hint {
+  color: var(--lens-mute);
+}
+[data-theme="night"] .tip-paper .tip-kbd,
+[data-theme="ink"] .tip-paper .tip-kbd {
+  color: var(--lens-fg);
+  background: color-mix(in oklab, var(--lens-fg) 14%, transparent);
+}
+
+/* ---------- a new theme pours in from the swatch you picked ---------- */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* The page stays live while the new theme pours in: clicks go through the snapshot. */
+::view-transition {
+  pointer-events: none;
+}
+
+.theme-swap *,
+.theme-swap *::before,
+.theme-swap *::after {
+  transition: none !important;
+}
+
+/* ---------- motion preferences: every animation and transition stands down ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .leader {
+    stroke-dashoffset: 0;
+  }
+  .caret {
+    animation: none !important;
+  }
+  .focus-hint {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Figures and tables from the source page. Pictures load from where they live,
+   fade in once they arrive, and never upscale past their own size. */
+.prose-read .blk[data-type="figure"] {
+  margin: 1.6em 0 1.5em;
+}
+
+.prose-read .fig-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: 72vh;
+  margin: 0 auto;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out);
+}
+
+.prose-read .fig-img.is-loaded {
+  opacity: 1;
+}
+
+[data-theme="night"] .prose-read .fig-img,
+[data-theme="ink"] .prose-read .fig-img {
+  filter: brightness(0.9);
+}
+
+/* White-paper cropped tables, charts, diagrams & scans blend softly into dark themes. */
+[data-theme="night"] .prose-read .blk[data-figure-kind="table"] .fig-img,
+[data-theme="ink"] .prose-read .blk[data-figure-kind="table"] .fig-img,
+[data-theme="night"] .prose-read .blk[data-figure-kind="chart"] .fig-img,
+[data-theme="ink"] .prose-read .blk[data-figure-kind="chart"] .fig-img,
+[data-theme="night"] .prose-read .blk[data-figure-kind="diagram"] .fig-img,
+[data-theme="ink"] .prose-read .blk[data-figure-kind="diagram"] .fig-img,
+[data-theme="night"] .prose-read .blk[data-figure-kind="scan"] .fig-img,
+[data-theme="ink"] .prose-read .blk[data-figure-kind="scan"] .fig-img,
+[data-theme="night"] .fig-lightbox[data-figure-kind="table"] .fig-lightbox-img,
+[data-theme="ink"] .fig-lightbox[data-figure-kind="table"] .fig-lightbox-img,
+[data-theme="night"] .fig-lightbox[data-figure-kind="chart"] .fig-lightbox-img,
+[data-theme="ink"] .fig-lightbox[data-figure-kind="chart"] .fig-lightbox-img,
+[data-theme="night"] .fig-lightbox[data-figure-kind="diagram"] .fig-lightbox-img,
+[data-theme="ink"] .fig-lightbox[data-figure-kind="diagram"] .fig-lightbox-img,
+[data-theme="night"] .fig-lightbox[data-figure-kind="scan"] .fig-lightbox-img,
+[data-theme="ink"] .fig-lightbox[data-figure-kind="scan"] .fig-lightbox-img {
+  filter: invert(0.92) hue-rotate(180deg);
+  border-radius: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme="auto"] .prose-read .blk[data-figure-kind="table"] .fig-img,
+  [data-theme="auto"] .prose-read .blk[data-figure-kind="chart"] .fig-img,
+  [data-theme="auto"] .prose-read .blk[data-figure-kind="diagram"] .fig-img,
+  [data-theme="auto"] .prose-read .blk[data-figure-kind="scan"] .fig-img,
+  [data-theme="auto"] .fig-lightbox[data-figure-kind="table"] .fig-lightbox-img,
+  [data-theme="auto"] .fig-lightbox[data-figure-kind="chart"] .fig-lightbox-img,
+  [data-theme="auto"] .fig-lightbox[data-figure-kind="diagram"] .fig-lightbox-img,
+  [data-theme="auto"] .fig-lightbox[data-figure-kind="scan"] .fig-lightbox-img {
+    filter: invert(0.92) hue-rotate(180deg);
+    border-radius: 8px;
+  }
+}
+
+.fig-skip-cue {
+  display: block;
+  margin-top: 0.45em;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  color: var(--ink-4);
+}
+
+.fig-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+  background: rgb(15 17 20 / 0.84);
+  backdrop-filter: blur(6px);
+  animation: fade 0.16s var(--ease-out);
+}
+
+.fig-lightbox-close {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: var(--bg-raised);
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+}
+
+.fig-lightbox-inner {
+  max-width: min(94vw, 1080px);
+  max-height: 88vh;
+  overflow: auto;
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--bg-raised);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.45);
+}
+
+.fig-lightbox-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+.prose-read .blk[data-type="figure"] .blk-text {
+  margin-top: 0.75em;
+  font-family: var(--font-sans);
+  font-size: 0.68em;
+  line-height: 1.5;
+  color: var(--ink-3);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.prose-read .blk[data-type="table"] {
+  margin: 1.5em 0 1.6em;
+}
+
+.prose-read .tbl {
+  max-height: 70vh;
+  overflow: auto;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overscroll-behavior: contain;
+}
+
+.prose-read .tbl table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.66em;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose-read .tbl th,
+.prose-read .tbl td {
+  padding: 0.6em 0.9em;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+
+.prose-read .tbl th {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  box-shadow: inset 0 -1px 0 var(--rule-strong);
+}
+
+.prose-read .tbl td {
+  color: var(--ink-2);
+}
+
+.prose-read .tbl tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* The reader's own notes in the margin: their words, in the reading face,
+   on a rule the colour of the highlight they belong to. */
+.mnote {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: block;
+  padding: 6px 12px 7px 14px;
+  border-left: 2px solid color-mix(in oklab, var(--note-c) 80%, transparent);
+  border-radius: 0 9px 9px 0;
+  text-align: left;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  cursor: text;
+  transition:
+    transform 0.42s var(--ease-out),
+    background-color 0.25s,
+    color 0.25s;
+  will-change: transform;
+}
+
+[data-face="book"] .mnote {
+  font-family: var(--font-book);
+}
+
+.mnote:hover,
+.mnote:focus-visible,
+.mnote.is-active {
+  background: color-mix(in oklab, var(--bg-raised) 70%, transparent);
+  color: var(--ink);
+}
+
+.mnote:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Below the margin's width, a highlight with a note carries a small mark at its end. */
+.note-dot {
+  display: none;
+}
+
+@media (max-width: 1279px) {
+  .note-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin: 0 0 0.12em 3px;
+    border-radius: 99px;
+    background: var(--rubric);
+    vertical-align: middle;
+  }
+}
+
+/* Local add-on: the sentence being pressed to "read from here". */
+::highlight(gloss-listen) {
+  background-color: color-mix(in srgb, var(--rubric) 28%, transparent);
+}
+
+/* Local add-on: Listen's pick mode: sentences are targets, nothing gets selected. */
+.gloss-picking .prose-read [data-block] {
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Listen bar & ResumeCard align horizontally to the reading column (--col-x) via standalone `translate`
+   so they compose cleanly with `@keyframes rise`'s `transform`. */
+.lbar,
+[data-resume] {
+  translate: var(--col-x, 0px) 0;
+}
+
+/* Reader top bar: smooth compositor-only slide + fade on scroll. */
+.topbar {
+  transform: translateY(0);
+  opacity: 1;
+  transition:
+    transform 220ms var(--ease-out),
+    opacity 200ms var(--ease-out),
+    background-color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out);
+  will-change: transform, opacity;
+}
+.topbar.is-tucked {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Listen bar: two rows on a phone (position flex:1 | speed+moon+more+stop evenly spaced, then transport with Contents & Ask), one row from tablet width. */
+.lbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "pos mid sec" "tr tr tr";
+  align-items: center;
+  column-gap: 4px;
+  transition:
+    transform 220ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+  will-change: transform, opacity;
+}
+html[data-popover-open] .lbar {
+  opacity: 0;
+  transform: translateY(calc(100% + 28px));
+  pointer-events: none;
+}
+.lbar-pos { grid-area: pos; }
+.lbar-mid { grid-area: mid; }
+.lbar-sec { grid-area: sec; }
+.lbar-tr { grid-area: tr; }
+@media (min-width: 640px) {
+  .lbar {
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    grid-template-areas: "pos tr mid sec";
+    column-gap: 6px;
+  }
+}
+
+/* Local add-on: read-along. The word being spoken, over the paragraph's own bar. */
+::highlight(gloss-word) {
+  background-color: color-mix(in srgb, var(--rubric) 30%, transparent);
+}
+[data-theme="night"] ::highlight(gloss-word),
+[data-theme="ink"] ::highlight(gloss-word) {
+  background-color: color-mix(in srgb, var(--rubric) 50%, transparent);
+}
+
+/* Dark themes: every floating surface (--lens-*, set in the theme blocks) is a
+   dark raised surface; a faint inset ring separates it from the page. (The Lens: its rounded
+   panel, not the square box that places it, or a square ring shows around the bar.) */
+[data-theme="night"] .lens > .bg-lens,
+[data-theme="night"] .lens-menu,
+[data-theme="night"] .lbar,
+[data-theme="night"] .sleep-sheet,
+[data-theme="night"] .hold-pill,
+[data-theme="night"] [data-resume],
+[data-theme="night"] [data-hold-menu],
+[data-theme="night"] [data-toast],
+[data-theme="night"] .focus-hint,
+[data-theme="ink"] .lens > .bg-lens,
+[data-theme="ink"] .lens-menu,
+[data-theme="ink"] .lbar,
+[data-theme="ink"] .sleep-sheet,
+[data-theme="ink"] .hold-pill,
+[data-theme="ink"] [data-resume],
+[data-theme="ink"] [data-hold-menu],
+[data-theme="ink"] [data-toast],
+[data-theme="ink"] .focus-hint {
+  box-shadow: var(--shadow-pop), inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+/* Hold-and-drag player bar buttons: block Android WebView long-press callout, selection, and scroll takeover. */
+.hold-drag-btn {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Suppress selection globally while a hold-drag gesture is active. */
+html.hold-dragging,
+html.hold-dragging * {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+
+/* Compact floating pill HUD shown above the thumb during hold-drag (no sheet, no backdrop). */
+.hold-pill {
+  position: fixed;
+  z-index: 98;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 152px;
+  padding: 9px 14px 10px;
+  border-radius: 18px;
+  background: var(--lens-bg);
+  color: var(--lens-fg);
+  box-shadow: var(--shadow-pop);
+  border: 1px solid color-mix(in srgb, var(--lens-fg) 10%, transparent);
+  animation: hold-pill-in 0.18s var(--ease-out) both;
+  will-change: transform, opacity;
+}
+.hold-pill[data-leaving] {
+  animation: hold-pill-out 0.2s var(--ease-out) forwards;
+}
+@keyframes hold-pill-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% + 6px)) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1);
+  }
+}
+@keyframes hold-pill-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% + 6px)) scale(0.94);
+  }
+}
+.hold-pill-val {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.hold-pill-track {
+  position: relative;
+  width: 128px;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--lens-fg) 15%, transparent);
+}
+.hold-pill-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: var(--rubric);
+}
+.hold-pill-ticks {
+  position: absolute;
+  inset: 0;
+}
+.hold-pill-tick {
+  position: absolute;
+  top: 50%;
+  width: 1.5px;
+  height: 5px;
+  border-radius: 1px;
+  transform: translate(-50%, -50%);
+  background: color-mix(in srgb, var(--lens-fg) 26%, transparent);
+}
+.hold-pill-tick.is-major {
+  height: 9px;
+  width: 2px;
+  background: color-mix(in srgb, var(--lens-fg) 48%, transparent);
+}
+.hold-pill-tick.is-lit {
+  background: color-mix(in srgb, var(--rubric) 88%, white 12%);
+}
+
+/* Sleep timer sheet & discrete 5-minute haptic slider */
+.sleep-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px 12px calc(env(safe-area-inset-bottom) + 84px);
+  background: rgb(0 0 0 / 0.16);
+  animation: fade 0.14s var(--ease-out);
+}
+@media (min-width: 640px) {
+  .sleep-backdrop {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 88px);
+  }
+}
+
+.sleep-sheet {
+  width: min(100%, 420px);
+  border-radius: 20px;
+  padding: 18px 20px 16px;
+  background: var(--lens-bg);
+  color: var(--lens-fg);
+  box-shadow: var(--shadow-pop);
+  border: 1px solid color-mix(in srgb, var(--lens-fg) 10%, transparent);
+}
+
+.sleep-slider-hit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+
+.sleep-slider-hit:focus-visible .sleep-slider-thumb {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--rubric) 32%, transparent), 0 2px 8px rgb(0 0 0 / 0.28);
+}
+
+.sleep-slider-track {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--lens-fg) 14%, transparent);
+}
+
+.sleep-slider-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: var(--rubric);
+}
+
+.sleep-slider-ticks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sleep-tick {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 10px;
+  border-radius: 1px;
+  transform: translate(-50%, -50%);
+  background: color-mix(in srgb, var(--lens-fg) 26%, transparent);
+  transition: background-color 0.1s;
+}
+
+.sleep-tick.is-major {
+  height: 16px;
+  width: 2.5px;
+  background: color-mix(in srgb, var(--lens-fg) 42%, transparent);
+}
+
+.sleep-tick.is-lit {
+  background: color-mix(in srgb, var(--rubric) 85%, white 15%);
+}
+
+.sleep-slider-thumb {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border: 2.5px solid var(--rubric);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+  transition: transform 0.12s var(--ease-out), box-shadow 0.12s var(--ease-out);
+}
+
+.sleep-slider-thumb.is-dragging {
+  transform: translate(-50%, -50%) scale(1.16);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--rubric) 24%, transparent), 0 4px 12px rgb(0 0 0 / 0.32);
+}
+
+.sleep-slider-labels {
+  position: relative;
+  height: 20px;
+  margin-top: 2px;
+}
+
+.sleep-label-btn {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  padding: 2px 4px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--lens-mute);
+  white-space: nowrap;
+}
+.sleep-label-btn:first-child {
+  transform: translateX(0);
+}
+.sleep-label-btn:last-child {
+  transform: translateX(-100%);
+}
+.sleep-label-btn:hover {
+  color: var(--lens-fg);
+}
+
+/* Local add-on: Gloss's own touch selection (components/reader/TouchSelect.tsx).
+   On touch the browser's selection and its Copy/Share menu are switched off inside the text. */
+@media (hover: none) and (pointer: coarse) {
+  .prose-read .blk,
+  .prose-read .blk-text {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+html[data-touch] .prose-read .blk,
+html[data-touch] .prose-read .blk-text {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+::highlight(gloss-sel) {
+  background-color: var(--selection);
+}
+.tsel-rect {
+  position: fixed;
+  z-index: 40;
+  pointer-events: none;
+  border-radius: 2px;
+  background: var(--selection);
+}
+.tsel-handle {
+  position: fixed;
+  z-index: 55;
+  width: 32px;
+  height: 36px;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.tsel-stem {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 12px;
+  background: var(--rubric);
+}
+.tsel-knob {
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 99px;
+  background: var(--rubric);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+  transition: transform 0.12s ease;
+}
+.tsel-knob[data-lit] {
+  transform: scale(1.25);
+}
+
+/* Top bar buttons on a phone: each one answers taps over the bar's whole height and out to its
+   neighbours, so a thumb that lands a little high, low or between two icons still hits one. */
+[data-topbar] nav > :is(button, a),
+[data-topbar] nav > * > :is(button, a) {
+  position: relative;
+}
+@media (pointer: coarse) {
+  /* Only the bar's own row (a panel's buttons sit deeper, inside its dialog). */
+  [data-topbar] nav > :is(button, a)::after,
+  [data-topbar] nav > * > :is(button, a)::after {
+    content: "";
+    position: absolute;
+    inset: -12px -3px;
+  }
+}
+
+/* Under the status bar: a strip of page colour, so text scrolling past the tucked top bar
+   never runs under the clock and battery. Zero height on screens without one.
+   (html::after: body::before is the paper grain.) */
+html::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--sat);
+  background: var(--bg);
+  opacity: 1;
+  z-index: 45;
+  pointer-events: none;
+}
+
+/* Phone: the Lens colour dots stay small but take a thumb-sized tap; the buttons get a little taller. */
+@media (pointer: coarse) {
+  .lens-dot {
+    position: relative;
+  }
+  .lens-dot::after {
+    content: "";
+    position: absolute;
+    inset: -11px -4px;
+  }
+  .lens-btn {
+    height: 38px;
+  }
+}
+
+/* On narrow screens keep any toast cleanly above the Listen FAB (and above the ListenBar if both ever exist). */
+@media (max-width: 1079px) {
+  [data-toast] {
+    bottom: calc(var(--dock-b) + 64px);
+  }
+  body:has([data-listen-bar]) [data-toast] {
+    bottom: calc(var(--dock-b) + 128px);
+  }
+}
+
+/* Mobile bottom navigation bar (shown on Home, Library, Listen only — never inside the reader). */
+.mobile-tab-bar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 42;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: stretch;
+  gap: 4px;
+  padding: 6px 10px max(6px, env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--rule);
+  background: var(--bg-raised);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+@media (min-width: 640px) {
+  .mobile-tab-bar {
+    display: none;
+  }
+}
+.mobile-tab {
+  display: flex;
+  min-height: 48px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 14px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink-3);
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+.mobile-tab:active {
+  transform: scale(0.96);
+}
+.mobile-tab[aria-current="page"] {
+  color: var(--rubric-text);
+  font-weight: 700;
+}
+
+/* ---------- home ---------- */
+
+/* The book you're in, top of the screen, edge to edge. Its picture hangs over the bottom edge. */
+.home-now {
+  position: relative;
+  margin-bottom: 44px;
+}
+.home-now-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(116px, 33vw, 150px);
+  column-gap: 20px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 20px 0;
+}
+.home-now-title {
+  grid-column: 1 / -1;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  padding-bottom: 0.12em;
+  hyphens: auto;
+}
+.home-now-side {
+  padding: 14px 0 24px;
+}
+.home-now-cover {
+  position: relative;
+  align-self: end;
+  aspect-ratio: 2 / 3;
+  margin-bottom: -28px;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: 0 18px 30px -16px rgb(11 14 23 / 0.6);
+}
+.home-now-cover > img,
+.home-now-cover > .duotone {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.home-now-do {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.home-btn {
+  display: inline-flex;
+  min-height: 52px;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 22px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+.home-btn.is-solid {
+  background: var(--ink);
+  color: var(--bg);
+}
+.home-btn:active {
+  transform: scale(0.97);
+}
+.home-btn:not(.is-solid):hover {
+  background: var(--bg-sunk);
+}
+.home-rest {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px 28px;
+}
+.home-quiet {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--rubric-text);
+}
+.home-quiet:hover {
+  background: var(--bg-sunk);
+}
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 10px;
+}
+.home-cover {
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.home-book {
+  display: block;
+  border-radius: 3px;
+  transition: transform 0.15s var(--ease-out);
+}
+.home-book:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .home-book:hover {
+    transform: translateY(-6px);
+  }
+}
+@media (min-width: 640px) {
+  .home-now {
+    margin-bottom: 72px;
+  }
+  .home-now-in {
+    grid-template-columns: minmax(0, 1fr) clamp(180px, 23vw, 290px);
+    grid-template-rows: 1fr auto;
+    column-gap: 56px;
+    padding: 28px 32px 0;
+  }
+  .home-now-title {
+    grid-column: 1;
+    align-self: end;
+  }
+  .home-now-side {
+    grid-column: 1;
+    max-width: 440px;
+    padding: 20px 0 44px;
+  }
+  .home-now-cover {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    margin-bottom: -44px;
+  }
+  .home-rest {
+    padding: 0 32px 40px;
+  }
+  .home-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 18px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-btn,
+  .home-book {
+    transition: none;
+  }
+}
+
+/* The front of a paperback: colour and type on top, the picture bleeding off the other three edges. */
+.cover {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: inherit;
+  container-type: inline-size;
+}
+/* The crease down a paperback's spine side. */
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 7cqw;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.18), rgb(255 255 255 / 0.16) 45%, rgb(0 0 0 / 0.12) 70%, transparent);
+}
+.cover-type {
+  flex-shrink: 0;
+  padding: 7cqw 5cqw 6cqw 9.5cqw;
+}
+.cover-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  font-family: var(--font-sans);
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.cover-author {
+  margin-top: 3cqw;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 6.4cqw;
+  font-weight: 600;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cover-plate {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+.cover-plate img,
+.cover-plate .duotone {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* No picture yet: the book's colour, and its topic's clay figure. */
+.plate-plain {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.plate-plain .glyph,
+.cover-plate .plate-plain .glyph {
+  position: static;
+  width: 46%;
+  height: auto;
+  object-fit: contain;
+}
+.cover-plate img.is-revealing {
+  animation: plate-in 0.5s var(--ease-out) both;
+}
+@keyframes plate-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Phones: keep the last row of a page clear of the bottom tab bar. */
+@media (max-width: 639px) {
+  body:has(.mobile-tab-bar) {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+}

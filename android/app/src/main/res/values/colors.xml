@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cobalt">#1F3FE0</color>
+    <!-- The page's own background (lib/settings.ts THEME_COLOR), so opening the app has no flash. -->
+    <color name="launch">#F6F7FB</color>
+    <color name="mark">#1F3FE0</color>
+</resources>

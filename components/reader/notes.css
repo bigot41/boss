@@ -1,0 +1,76 @@
+/* Note markers: a small raised number in the text. The number is drawn by CSS (data-label), so the marker holds no
+   text node: selection offsets, highlights and copied text are unchanged. The tap area is bigger than the number,
+   made with padding and a matching negative margin, so the line does not move. */
+.fn-ref {
+  display: inline;
+  position: relative;
+  margin: 0 -0.35em 0 -0.05em;
+  padding: 0.35em 0.35em;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--rubric);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  vertical-align: baseline;
+  line-height: 0;
+}
+.fn-ref::before {
+  content: attr(data-label);
+  font-size: 0.66em;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  position: relative;
+  top: -0.62em;
+  line-height: 0;
+  border-radius: 4px;
+  padding: 0 0.1em;
+  transition: background-color 0.15s;
+}
+.fn-ref:hover::before,
+.fn-ref[aria-expanded="true"]::before {
+  background: color-mix(in srgb, var(--rubric) 16%, transparent);
+}
+.fn-ref:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+@media (pointer: coarse) {
+  .fn-ref {
+    padding: 0.55em 0.5em;
+    margin: 0 -0.5em 0 -0.15em;
+  }
+}
+
+.fn-pop {
+  position: fixed;
+  z-index: 70;
+  max-height: min(60vh, 26rem);
+  overflow: auto;
+  padding: 0.85rem 1rem 0.8rem;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+.fn-pop .fn-text {
+  white-space: pre-line;
+}
+.fn-pop .fn-go {
+  margin-top: 0.6rem;
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--rubric);
+  cursor: pointer;
+}
+.fn-pop .fn-go:hover {
+  text-decoration: underline;
+}

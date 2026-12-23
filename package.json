@@ -1,0 +1,40 @@
+{
+  "name": "boss",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev --port 3100",
+    "build": "next build",
+    "start": "next start --port 3100",
+    "lint": "tsc --noEmit",
+    "test": "node --test \"scripts/*.test.mjs\"",
+    "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@clerk/nextjs": "^7.9.13",
+    "@llamaindex/liteparse-wasm": "2.15.1",
+    "@mozilla/readability": "^0.6.0",
+    "@neondatabase/serverless": "^1.2.0",
+    "linkedom": "^0.18.13",
+    "lucide-react": "^1.53.0",
+    "next": "^16.4.6",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "ws": "^8.23.2",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.0",
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^26.6.4",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "fake-indexeddb": "^6.2.9",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2"
+  }
+}

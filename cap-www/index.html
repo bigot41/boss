@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, viewport-fit=cover">
+<title>Boss</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f7fb;--ink:#0b0f1c;--soft:#535b70;--pen:#1f3fe0;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0f1c;--ink:#eef1fa;--soft:#a3abc0;--pen:#8fa5ff;--on:#0b0f1c}}
+body{margin:0;min-height:100dvh;box-sizing:border-box;padding:32px;display:flex;flex-direction:column;justify-content:center;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+svg{width:56px;height:56px;color:var(--pen)}
+h1{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:24px 0 8px}
+p{margin:0 0 28px;color:var(--soft);max-width:34ch}
+button{align-self:flex-start;min-height:52px;padding:0 28px;border:0;border-radius:99px;background:var(--pen);color:var(--on);font:600 17px system-ui,sans-serif}
+button:active{transform:scale(.98)}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2.5 2H14.6C18.6 2 21 4.1 21 7.3C21 9.4 20 10.9 18.3 11.7C20.7 12.4 22 14.2 22 16.6C22 20 19.4 22 15.1 22H2.5ZM7.6 6.1V10.7L15.6 9.3V4.9ZM7.6 13.5V18.1L16.4 19.4V14.9Z"/></svg>
+<h1>No connection</h1>
+<p>Boss needs the internet the first time it opens. After that your books are on this phone.</p>
+<button type="button" onclick="again()">Try again</button>
+<script src="address.js"></script>
+<script>
+// The full address: this page is served from inside the app, so "/library" would only load it again.
+function again(){location.replace(BOSS+"/library")}
+addEventListener("online",again);
+// A phone doesn't always say when it is back on: ask now and then.
+setInterval(function(){fetch(BOSS+"/library",{method:"HEAD",mode:"no-cors",cache:"no-store"}).then(again,function(){})},4000);
+</script>
+</body>
+</html>

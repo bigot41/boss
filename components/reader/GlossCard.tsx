@@ -1,0 +1,316 @@
+"use client";
+
+import { KeyHere } from "@/components/ui/AiKey";
+import { forwardRef, useEffect, useRef, useState, type CSSProperties } from "react";
+import { ArrowUp, Check, ChevronsDownUp, Copy, CornerDownRight, RotateCcw, Square, Trash2 } from "lucide-react";
+import { ACTIONS } from "@/lib/actions";
+import { followUp, retry, stopGloss } from "@/lib/ask";
+import { useStore, type Gloss, type Turn } from "@/lib/store";
+import { undash } from "@/lib/article";
+import { Answer, keyLine, Sources, unmark } from "./Answer";
+import { Writing } from "./Writing";
+import { useReader } from "./context";
+
+type Props = {
+  gloss: Gloss;
+  active: boolean;
+  hover: boolean;
+  entering: boolean;
+  /** In a crowded stretch of margin, a closed note is just its question. */
+  mini?: boolean;
+  /** "margin" cards are absolutely placed; "sheet" and "list" flow normally. */
+  variant: "margin" | "sheet" | "list";
+  /** Where a margin card stands; unknown until the margin is laid out, and hidden till then. */
+  top?: number;
+  /** A margin card's first placement: it appears in its place instead of gliding there from the top. */
+  fresh?: boolean;
+  onActivate: () => void;
+};
+
+/**
+ * A card in the margin column: moved to its place along the column, gliding
+ * when the layout changes, but put straight in its place the first time.
+ */
+export function marginStyle(top: number | undefined, fresh: boolean): CSSProperties {
+  return {
+    transform: `translateY(${Math.round(top ?? 0)}px)`,
+    ...(top === undefined ? { visibility: "hidden" } : null),
+    ...(fresh ? { transition: "none" } : null),
+  };
+}
+
+function TurnBody({ t }: { t: Turn }) {
+  if (t.error && !t.content)
+    return (
+      <>
+        <p className="text-[13.5px] text-rubric-text">{t.error}</p>
+        {t.needKey && <KeyHere className="mt-2.5" />}
+      </>
+    );
+  if (t.streaming && !t.content)
+    return (
+      <>
+        {t.searching && <p className="mb-2 text-[12.5px] text-ink-3">Searching the web</p>}
+        <Writing />
+      </>
+    );
+  return (
+    <>
+      <Answer text={t.content} streaming={t.streaming} sources={t.sources} />
+      {t.error && <p className="mt-2 text-[12.5px] text-rubric-text">{t.error}</p>}
+      {!t.streaming && t.sources?.length ? <Sources sources={t.sources} /> : null}
+    </>
+  );
+}
+
+export const GlossCard = forwardRef<HTMLElement, Props>(function GlossCard({ gloss, active, hover, entering, mini = false, variant, top, fresh = false, onActivate }, ref) {
+  const { ix, jumpToBlock } = useReader();
+  const removeGloss = useStore((s) => s.removeGloss);
+  const setUI = useStore((s) => s.setUI);
+  const [draft, setDraft] = useState("");
+  const [copied, setCopied] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const first = gloss.turns[0];
+  const busy = gloss.turns.some((t) => t.streaming);
+  const collapsed = variant === "margin" && !active;
+  const blockId = gloss.anchor?.start.b ?? gloss.at;
+  const n = blockId ? ix.numbers.get(blockId) : undefined;
+  const nEnd = gloss.anchor ? ix.numbers.get(gloss.anchor.end.b) : undefined;
+  const label = gloss.anchor ? ACTIONS[gloss.action].label : "Whole text";
+
+  useEffect(() => {
+    if (entering) {
+      const t = setTimeout(() => setUI({ enteringGloss: null }), 600);
+      return () => clearTimeout(t);
+    }
+  }, [entering, setUI]);
+
+  const submit = () => {
+    const q = draft.trim();
+    if (!q || busy) return;
+    followUp(ix, gloss.id, q);
+    setDraft("");
+  };
+
+  const copy = async () => {
+    const text = gloss.turns
+      .filter((t) => t.content)
+      .map((t) => (t.role === "user" ? `Q: ${t.content}` : undash(unmark(t.content))))
+      .join("\n\n");
+    try {
+      await navigator.clipboard.writeText(gloss.anchor ? `“${gloss.anchor.quote}”\n\n${text}` : text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1400);
+    } catch {}
+  };
+
+  const style = variant === "margin" ? marginStyle(top, fresh) : undefined;
+  const follow = Math.floor((gloss.turns.length - 1) / 2);
+  const where = n !== undefined ? `\u00b6${n}${nEnd && nEnd !== n ? `-${nEnd}` : ""}` : null;
+
+  // Closed: the question, and under it the one line that answers it.
+  if (collapsed) {
+    return (
+      <article
+        ref={ref}
+        data-gloss={gloss.id}
+        aria-label={`${gloss.question ?? label}${n ? `, paragraph ${n}` : ""}. Open answer.`}
+        role="button"
+        tabIndex={0}
+        className={["gloss is-collapsed", mini ? "is-mini" : "", hover ? "is-hover" : "", entering ? "is-entering" : ""].join(" ")}
+        style={style}
+        onClick={onActivate}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onActivate();
+          }
+        }}
+        onMouseEnter={() => setUI({ hoverGloss: gloss.id })}
+        onMouseLeave={() => setUI({ hoverGloss: null })}
+      >
+        <div className="flex items-baseline gap-2">
+          <p className="min-w-0 flex-1 truncate text-[13.5px] font-medium leading-[1.4] text-ink">
+            {gloss.question ?? (
+              <>
+                <span className="text-rubric-text">{label}</span>
+                {gloss.anchor && <span className="font-normal text-ink-2">{` \u201c${gloss.anchor.quote}\u201d`}</span>}
+              </>
+            )}
+          </p>
+          {follow > 0 && (
+            <span className="shrink-0 text-[11px] tabular-nums text-ink-4" data-tip={`${follow} follow-up${follow > 1 ? "s" : ""}`}>
+              +{follow}
+            </span>
+          )}
+          {where && <span className="shrink-0 text-[11px] tabular-nums text-ink-4">{where}</span>}
+        </div>
+        {!mini && <Gist t={first} />}
+      </article>
+    );
+  }
+
+  return (
+    <article
+      ref={ref}
+      data-gloss={gloss.id}
+      aria-label={`${label}, answer${n ? ` on paragraph ${n}` : ""}`}
+      className={[
+        variant === "margin" ? "gloss" : "gloss !relative !transform-none",
+        active ? "is-active" : "",
+        hover ? "is-hover" : "",
+        entering ? "is-entering" : "",
+      ].join(" ")}
+      style={style}
+      onMouseEnter={() => setUI({ hoverGloss: gloss.id })}
+      onMouseLeave={() => setUI({ hoverGloss: null })}
+    >
+      <header className="mb-2 flex h-5 items-center gap-2 text-[12px] leading-none">
+        <span className="font-semibold text-rubric-text">{label}</span>
+        {where && (
+          <button
+            type="button"
+            className="cite !text-[11px]"
+            onClick={(e) => {
+              e.stopPropagation();
+              if (blockId) jumpToBlock(blockId);
+            }}
+            aria-label={`Go to paragraph ${n}`}
+            data-tip="Show in the text"
+          >
+            {where}
+          </button>
+        )}
+        {follow > 0 && <span className="text-ink-4">{`${follow} follow-up${follow > 1 ? "s" : ""}`}</span>}
+        {variant === "margin" && (
+          <button
+            type="button"
+            aria-label="Close answer"
+            data-tip="Collapse"
+            data-tip-kbd="Esc"
+            onClick={(e) => {
+              e.stopPropagation();
+              setUI({ activeGloss: null });
+            }}
+            className="-mr-1.5 ml-auto grid size-6 place-items-center rounded-md text-ink-4 transition-colors hover:bg-sunk hover:text-ink"
+          >
+            <ChevronsDownUp size={14} />
+          </button>
+        )}
+      </header>
+
+      {gloss.anchor && gloss.action !== "ask" && (
+        <p className="mb-2.5 line-clamp-2 border-l-2 border-[var(--rubric-line)] pl-2.5 font-serif text-[15px] leading-snug text-ink-3">{gloss.anchor.quote}</p>
+      )}
+      {gloss.question && <p className="mb-1.5 text-[14px] font-medium leading-snug text-ink">{gloss.question}</p>}
+
+      <div className="gloss-body">
+        <TurnBody t={first} />
+      </div>
+
+      {gloss.turns.slice(1).map((t, i) =>
+        t.role === "user" ? (
+          <p key={i} className="mt-3.5 flex gap-1.5 border-t border-rule pt-3 text-[13.5px] font-medium leading-snug text-ink">
+            <CornerDownRight size={14} className="mt-[2px] shrink-0 text-ink-4" aria-hidden />
+            {t.content}
+          </p>
+        ) : (
+          <div key={i} className="gloss-body mt-1.5">
+            <TurnBody t={t} />
+          </div>
+        )
+      )}
+
+      {active && variant !== "list" && (
+        <>
+          <footer className="mt-3 flex items-center gap-0.5 text-ink-3">
+            <span className="min-w-0 flex-1 truncate text-[11.5px] tabular-nums text-ink-4">
+            </span>
+            {busy ? (
+              <IconBtn label="Stop" onClick={() => stopGloss(gloss.id)}>
+                <Square size={12} fill="currentColor" />
+              </IconBtn>
+            ) : (
+              <>
+                <IconBtn label="Try again" onClick={() => retry(ix, gloss.id)}>
+                  <RotateCcw size={14} />
+                </IconBtn>
+                <IconBtn label={copied ? "Copied" : "Copy"} onClick={copy}>
+                  {copied ? <Check size={14} className="text-good" /> : <Copy size={14} />}
+                </IconBtn>
+                <IconBtn
+                  label="Delete"
+                  onClick={() => {
+                    stopGloss(gloss.id);
+                    removeGloss(gloss.articleId, gloss.id);
+                  }}
+                >
+                  <Trash2 size={14} />
+                </IconBtn>
+              </>
+            )}
+          </footer>
+          <form
+            className="mt-2.5 flex items-center gap-1.5 rounded-[10px] border border-rule bg-bg px-2.5 transition-colors focus-within:border-rule-strong"
+            onSubmit={(e) => {
+              e.preventDefault();
+              submit();
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <input
+              ref={inputRef}
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") {
+                  e.stopPropagation();
+                  inputRef.current?.blur();
+                }
+              }}
+              placeholder="Ask a follow-up"
+              aria-label="Ask a follow-up"
+              className="h-9 min-w-0 flex-1 bg-transparent text-[13.5px] text-ink outline-none focus-visible:outline-none placeholder:text-ink-4"
+            />
+            <button
+              type="submit"
+              disabled={!draft.trim() || busy}
+              aria-label="Send follow-up"
+              data-tip="Send"
+              data-tip-kbd={"\u21b5"}
+              className="grid size-6 place-items-center rounded-md bg-ink text-bg transition-opacity disabled:opacity-20"
+            >
+              <ArrowUp size={14} strokeWidth={2.4} />
+            </button>
+          </form>
+        </>
+      )}
+    </article>
+  );
+});
+
+/** The closed note's second line: the key answer, or the pen still writing. */
+function Gist({ t }: { t: Turn }) {
+  if (t.error && !t.content) return <p className="mt-1 line-clamp-1 text-[13px] leading-[1.45] text-rubric-text">{t.error}</p>;
+  if (t.streaming && !t.content) return <span className="writing-line mt-2 block" aria-label="Writing" role="status" />;
+  const line = keyLine(t.content);
+  return line ? <p className="mt-1 line-clamp-2 text-[13px] leading-[1.45] text-ink-3">{line}</p> : null;
+}
+
+function IconBtn({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      data-tip={label}
+      onClick={(e) => {
+        e.stopPropagation();
+        onClick();
+      }}
+      className="grid size-7 place-items-center rounded-md text-ink-3 transition-colors hover:bg-sunk hover:text-ink"
+    >
+      {children}
+    </button>
+  );
+}
