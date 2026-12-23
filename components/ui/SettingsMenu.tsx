@@ -252,6 +252,18 @@ export function SettingsMenu({ compact = false }: { compact?: boolean }) {
                 </div>
               </Row>
 
+              <Row label="Player">
+                <Seg
+                  label="Player colour"
+                  value={settings.playerColor ?? "book"}
+                  onChange={(v) => set({ playerColor: v })}
+                  options={[
+                    { key: "book", label: "Book cover" },
+                    { key: "theme", label: "Theme" },
+                  ]}
+                />
+              </Row>
+
               {!compact && (
                 <>
                   <Row label="Highlighter">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useInk, wear } from "@/components/ui/useInk";
+import { useWear } from "@/components/ui/useInk";
 import { useEffect } from "react";
 import { Play } from "lucide-react";
 import { useStore } from "@/lib/store";
@@ -39,7 +39,7 @@ export function ResumeCard({ resume, onClose, onStartOver }: { resume: Resume; o
     };
   }, [resume.block, resume.off]);
 
-  const ink = useInk(ix.article.id);
+  const worn = useWear(ix.article.id);
 
   // Something else started the voice: the card has done its job.
   useEffect(() => {
@@ -51,8 +51,8 @@ export function ResumeCard({ resume, onClose, onStartOver }: { resume: Resume; o
       data-resume
       role="region"
       aria-label="Where you left off"
-      className="fixed inset-x-3 bottom-[var(--dock-b)] z-[48] mx-auto max-w-[460px] wears rounded-[22px] bg-lens p-3.5 text-lens-fg shadow-pop ring-1 ring-black/5"
-      style={{ ...wear(ink), animation: "rise 0.45s var(--ease-spring) both" }}
+      className={`fixed inset-x-3 bottom-[var(--dock-b)] z-[48] mx-auto max-w-[460px] ${worn.className} rounded-[22px] bg-lens p-3.5 text-lens-fg shadow-pop ring-1 ring-black/5`}
+      style={{ ...worn.style, animation: "rise 0.45s var(--ease-spring) both" }}
     >
       <p className="text-[12.5px] tabular-nums ">
         <span className="font-medium ">Where you left off</span> · {chapter ? `${chapter} · ` : ""}¶{resume.n} of {ix.byNumber.size}

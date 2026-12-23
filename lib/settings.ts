@@ -42,6 +42,8 @@ export type Settings = {
   listen: boolean;
   /** Speak short one-line summaries for cropped tables/charts/scans during read-aloud. Off by default (skipped). */
   announceVisuals?: boolean;
+  /** What the player, the resume card and the current book on Home are coloured by. */
+  playerColor?: "book" | "theme";
   /** Which look these were saved under: see withNewLook. */
   look?: number;
 };
@@ -63,6 +65,7 @@ export const DEFAULT_SETTINGS: Settings = {
   rail: true,
   listen: true,
   announceVisuals: false,
+  playerColor: "book",
 };
 
 /** Swatch colours for the settings panel. The real palettes live in globals.css. */

@@ -7,7 +7,7 @@ import { ArrowDown, ArrowUp, AudioLines, ChevronDown, Headphones, ListTree, Load
 import { blockEl } from "@/lib/anchor";
 import { blockText, type Article, type Block } from "@/lib/article";
 import type { DocIndex } from "@/lib/doc";
-import { useInk, wear } from "@/components/ui/useInk";
+import { useWear } from "@/components/ui/useInk";
 import { useStore } from "@/lib/store";
 import { paintedUrl } from "@/lib/covers";
 import { isPainted } from "@/lib/library";
@@ -2566,7 +2566,7 @@ export function ListenBar() {
     [ix, setProgress],
   );
   const away = useFollow((s) => s.away);
-  const ink = useInk(ix.article.id);
+  const worn = useWear(ix.article.id);
   const chapter = useMemo(() => chapterOf(ix, block), [ix, block]);
   /** Contents only opens for a text with headings (see Contents.tsx). */
   const hasContents = useMemo(() => ix.article.blocks.filter((b) => (b.type === "h2" || b.type === "h3") && blockText(b).trim()).length > 1, [ix]);
@@ -2599,8 +2599,8 @@ export function ListenBar() {
       aria-label="Reading aloud"
       inert={notebookOpen || undefined}
       aria-hidden={notebookOpen || undefined}
-      className={`lbar wears fixed inset-x-2 bottom-[var(--dock-b)] z-[46] mx-auto max-w-[560px] rounded-[26px] bg-lens px-2 pb-2 pt-1.5 text-lens-fg shadow-pop ring-1 ring-black/5 sm:w-max sm:max-w-[min(660px,calc(100vw-24px))] sm:rounded-full sm:px-2 sm:py-1.5 ${notebookOpen ? "pointer-events-none opacity-0" : ""}`}
-      style={{ ...wear(ink), animation: "rise 0.35s var(--ease-out) backwards" }}
+      className={`lbar ${worn.className} fixed inset-x-2 bottom-[var(--dock-b)] z-[46] mx-auto max-w-[560px] rounded-[26px] bg-lens px-2 pb-2 pt-1.5 text-lens-fg shadow-pop ring-1 ring-black/5 sm:w-max sm:max-w-[min(660px,calc(100vw-24px))] sm:rounded-full sm:px-2 sm:py-1.5 ${notebookOpen ? "pointer-events-none opacity-0" : ""}`}
+      style={{ ...worn.style, animation: "rise 0.35s var(--ease-out) backwards" }}
     >
       <span className="sr-only" aria-live="polite">
         {status === "waiting" ? WAIT_NOTE : status === "loading" ? "Loading the voice" : status === "paused" ? "Paused" : status === "playing" ? "Reading aloud" : ""}

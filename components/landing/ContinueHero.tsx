@@ -9,7 +9,7 @@ import { bylineOf } from "@/lib/book-name";
 import { topicOf, type Book } from "@/lib/library";
 import { isOfflineMissing, useOfflineBooks } from "@/lib/offline-books";
 import { useStore } from "@/lib/store";
-import { useInk, wear } from "@/components/ui/useInk";
+import { useWear } from "@/components/ui/useInk";
 import type { Saved } from "./LibraryLine";
 
 type Props = {
@@ -70,15 +70,17 @@ export function ContinueHero({ saved, addOpen, onToggleAdd, addSlot, bar }: Prop
   }, [library, progress, highlights]);
 
   const hero = ordered[0];
-  const ink = useInk(hero?.book.id ?? "");
+  const worn = useWear(hero?.book.id ?? "");
+  const bookColour = worn.ink?.bg;
 
-  // The phone's status bar takes the book's colour while Home is up.
+  // The phone's status bar takes the book's colour while Home is up, unless the theme colours this.
   useEffect(() => {
+    if (!bookColour) return;
     const metas = [...document.querySelectorAll('meta[name="theme-color"]')];
     const before = metas.map((m) => m.getAttribute("content") ?? "");
-    metas.forEach((m) => m.setAttribute("content", ink.bg));
+    metas.forEach((m) => m.setAttribute("content", bookColour));
     return () => metas.forEach((m, i) => m.setAttribute("content", before[i]));
-  }, [ink.bg, theme]);
+  }, [bookColour, theme]);
 
   if (!hero) return null;
 
@@ -92,7 +94,7 @@ export function ContinueHero({ saved, addOpen, onToggleAdd, addSlot, bar }: Prop
 
   return (
     <>
-      <section className="wears home-now" style={wear(ink)} aria-label="The book you're reading">
+      <section className={`${worn.className} home-now`} style={worn.style} aria-label="The book you're reading">
         {bar}
         <div className="home-now-in">
           <h1 className="shout home-now-title" style={{ fontSize: size }}>
@@ -105,7 +107,7 @@ export function ContinueHero({ saved, addOpen, onToggleAdd, addSlot, bar }: Prop
             </p>
             {reading && (
               <div className="mt-3 h-[5px] overflow-hidden rounded-full bg-rule" aria-hidden>
-                <span className="block h-full rounded-full bg-ink" style={{ width: `${Math.max(3, book.pct * 100)}%` }} />
+                <span className="home-now-bar block h-full rounded-full bg-ink" style={{ width: `${Math.max(3, book.pct * 100)}%` }} />
               </div>
             )}
             {missing ? (
